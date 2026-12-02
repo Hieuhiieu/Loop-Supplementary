@@ -11,6 +11,17 @@ import Charts
 
 struct ProgressView: View {
     @Binding var userWater: WaterModel
+    
+    // SUP Fix: Use the current water intake for today's
+    // chart entry instead of the hard-coded zero value.
+    private var updatedWeeklyData: [DayData] {
+        Array(weeklyData.dropLast()) + [
+            DayData(
+                date: Date(),
+                value: Double(userWater.litreCount) / 1000.0
+            )
+        ]
+    }
 
     let waterBlue = Color(red: 0.66, green: 0.79, blue: 0.97)
     var body: some View {
@@ -43,8 +54,8 @@ struct ProgressView: View {
                         }
                         .padding(.top, 10)
                     Text("Check out your **water intake trends**")
-                    
-                    Chart(weeklyData) { item in
+                    // SUP Fix: Use the updated weekly data in the chart.
+                    Chart(updatedWeeklyData) { item in
                         
                         if let safeDate = item.date {
                             BarMark(
