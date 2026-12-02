@@ -1,3 +1,5 @@
+// SUP Build: Import Foundation for mood timestamps.
+import Foundation
 struct MoodModel {
 
     enum Mood: Int, CaseIterable, Identifiable {
@@ -76,7 +78,10 @@ struct MoodModel {
 
     var selectedMood: Mood?
     var selectedFactor: String?
-
+    
+    // SUP Build: Store the time when a mood is logged.
+    var loggedAt: Date? = nil
+    
     init(
         selectedMood: Mood? = nil,
         selectedFactor: String? = nil

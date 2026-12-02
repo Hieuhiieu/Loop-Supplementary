@@ -1,3 +1,5 @@
+// SUP Build: Import Foundation to record mood timestamps.
+import Foundation
 struct MoodViewModel {
 
     private(set) var storedMoods: [MoodModel] = []
@@ -15,7 +17,10 @@ struct MoodViewModel {
         }
     }
 
+    // SUP Build: Record the current time when a mood is logged.
     mutating func addMood(_ moodModel: MoodModel) {
-        storedMoods.append(moodModel)
+        var loggedMood = moodModel
+        loggedMood.loggedAt = Date()
+        storedMoods.append(loggedMood)
     }
 }
